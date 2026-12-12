@@ -5,36 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dashboard Pengelolaan Sampah DKI Jakarta">
     <title>SATU DATA - Pengelolaan Sampah DKI Jakarta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
     <link rel="stylesheet" href="edit.css">
     <script src="AI.js" defer></script>
 </head>
 <body>
 
     <!-- TOPBAR -->
-    <div class="topbar">
-        <span>🌿 Kementerian Lingkungan Hidup / Badan Pengendalian Lingkungan Hidup</span>
-        <span>📅 Pembaruan 2026 | DKI Jakarta</span>
+    <div class="bg-success text-white small py-1">
+    <div class="container d-flex flex-column flex-md-row justify-content-between">
+        <span>Pengolahan Sampah / Badan Pengendalian Lingkungan Hidup</span>
+        <span>Pembaruan 2026 | DKI Jakarta</span>
+    </div>
     </div>
 
     <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="logo">
-            <div class="logo-icon">♻️</div>
-            <div>
-                <b>SATU DATA</b>
-                <small>Menuju Indonesia Asri</small>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#beranda">
+            <span class="fs-2"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" class="bi bi-recycle" viewBox="0 0 16 16">
+<path d="M9.302 1.256a1.5 1.5 0 0 0-2.604 0l-1.704 2.98a.5.5 0 0 0 .869.497l1.703-2.981a.5.5 0 0 1 .868 0l2.54 4.444-1.256-.337a.5.5 0 1 0-.26.966l2.415.647a.5.5 0 0 0 .613-.353l.647-2.415a.5.5 0 1 0-.966-.259l-.333 1.242zM2.973 7.773l-1.255.337a.5.5 0 1 1-.26-.966l2.416-.647a.5.5 0 0 1 .612.353l.647 2.415a.5.5 0 0 1-.966.259l-.333-1.242-2.545 4.454a.5.5 0 0 0 .434.748H5a.5.5 0 0 1 0 1H1.723A1.5 1.5 0 0 1 .421 12.24zm10.89 1.463a.5.5 0 1 0-.868.496l1.716 3.004a.5.5 0 0 1-.434.748h-5.57l.647-.646a.5.5 0 1 0-.708-.707l-1.5 1.5a.5.5 0 0 0 0 .707l1.5 1.5a.5.5 0 1 0 .708-.707l-.647-.647h5.57a1.5 1.5 0 0 0 1.302-2.244z"/>
+</svg></span>
+            <span class="lh-sm">
+                <b class="d-block">SATU DATA</b>
+                <small class="text-muted fs-6">Menuju Indonesia Asri</small>
+            </span>
+            </a>
+
+            <!-- Tombol hamburger (muncul di HP) -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuUtama"
+                    aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="menuUtama">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="#statistik">Statistik</a></li>
+                <li class="nav-item"><a class="nav-link" href="#data">Detil Informasi</a></li>
+                <li class="nav-item"><a class="nav-link" href="#rekap">Rekapitulasi</a></li>
+            </ul>
+            <a href="#data" class="btn btn-success rounded-pill px-4">Lihat Data</a>
             </div>
+
         </div>
-
-        <nav>
-            <a href="#beranda" class="active">Beranda</a>
-            <a href="#statistik">Statistik</a>
-            <a href="#data">Detil Informasi</a>
-            <a href="#rekap">Rekapitulasi</a>
-        </nav>
-
-        <a href="#data" class="btn-login">Lihat Data</a>
-    </header>
+    </nav>
 
     <main>
 
@@ -82,55 +101,51 @@
         </section>
 
         <!-- STATISTIK -->
-        <section id="statistik" class="section">
 
+        <section id="statistik" class="section">
+            
             <div class="section-head">
                 <div>
                     <span class="label-kecil">● DATA DKI JAKARTA UPDATE 2026</span>
                     <h2>Statistik Pengelolaan Sampah</h2>
                     <p>DKI Jakarta - 6 Kota / Kabupaten</p>
                 </div>
-
+                
                 <button class="btn-export" onclick="exportExcel()">
                     ▣ Export Excel
                 </button>
             </div>
-
-            <!-- KARTU STATISTIK -->
-            <div class="grid-4">
-
+            
+            <div class="container-lokal">
                 <div class="stat-card">
-                    <small>Lokasi Pemrosesan Akhir Utama</small>
-                    <h3>1 <span>TPST</span></h3>
-                    <p>TPST Bantargebang</p>
-                </div>
-
+                        <small>Lokasi Pemrosesan Akhir Utama</small>
+                        <h3>1 <span>TPST</span></h3>
+                        <p>TPST Bantargebang</p>
+                    </div>
                 <div class="stat-card">
-                    <small>Fasilitas Pendukung</small>
-                    <h3>8.615 <span>Unit</span></h3>
-                    <p>Data Pemprov DKI Jakarta</p>
-                </div>
-
-                <div class="stat-card">
-                    <small>Bank Sampah</small>
-                    <h3>2.247 <span>Unit</span></h3>
-                    <p>Data Pemprov DKI Jakarta</p>
-                </div>
-
-                <div class="stat-card">
-                    <small>TPS 3R</small>
-                    <h3>31 <span>Unit</span></h3>
-                    <p>Data Pemprov DKI Jakarta</p>
-                </div>
-
-                <div class="stat-card stat-wide">
-                    <small>Total Timbulan Sampah</small>
-                    <h3>8.702 <span>Ton/Hari</span></h3>
-                    <p>Rekapitulasi enam wilayah DKI Jakarta</p>
-                </div>
-
+                        <small>Fasilitas Pendukung</small>
+                        <h3>8.615 <span>Unit</span></h3>
+                        <p>Data Pemprov DKI Jakarta</p>
+                    </div>
+    
+                    <div class="stat-card">
+                        <small>Bank Sampah</small>
+                        <h3>2.247 <span>Unit</span></h3>
+                        <p>Data Pemprov DKI Jakarta</p>
+                    </div>
+    
+                    <div class="stat-card">
+                        <small>TPS 3R</small>
+                        <h3>31 <span>Unit</span></h3>
+                        <p>Data Pemprov DKI Jakarta</p>
+                    </div>
+    
+                    <div class="stat-card stat-wide">
+                        <small>Total Timbulan Sampah</small>
+                        <h3>8.702 <span>Ton/Hari</span></h3>
+                        <p>Rekapitulasi enam wilayah DKI Jakarta</p>
+                    </div>
             </div>
-
             <!-- PROGRES PENGELOLAAN -->
             <div class="grid-2">
 
@@ -141,7 +156,7 @@
 
                         <div class="donut-box">
                             <div class="donut donut-green"
-                                 style="--p:21.15">
+                                style="--p:21.15">
                                 <div>
                                     <b>21,15%</b>
                                 </div>
@@ -151,7 +166,7 @@
 
                         <div class="donut-box">
                             <div class="donut donut-red"
-                                 style="--p:78.85">
+                                style="--p:78.85">
                                 <div>
                                     <b>78,85%</b>
                                 </div>
@@ -209,8 +224,10 @@
             </div>
 
             <!-- KARTU INFORMASI TAMBAHAN -->
-            <div class="grid-4">
+            <!-- <div class="grid-4"> -->
+                <div class="container-lokal">
 
+                
                 <div class="card-hijau">
                     <h4>Sampah Terkelola BSU</h4>
                     <b>43,91 Ton</b>
@@ -234,8 +251,8 @@
                     <b>6 Unit</b>
                     <span>Rekap enam wilayah</span>
                 </div>
-
-            </div>
+                </div>
+            <!-- </div> -->
 
             <p class="catatan">
                 Catatan: Angka 504 TPA, 275.657.261 penduduk,
@@ -246,191 +263,8 @@
         </section>
 
         <!-- DETAIL INFORMASI -->
-        <section id="data" class="section white-box">
-
-            <div class="section-head">
-                <div>
-                    <h2>Detil Informasi</h2>
-                    <p>
-                        Data BSU, BSI, TPA, RIPS dan Timbulan
-                        Sampah Per Wilayah
-                    </p>
-                </div>
-
-                <span class="badge-count">
-                    Menampilkan <b id="countData">6</b> dari 6 entri
-                </span>
-            </div>
-
-            <!-- PENCARIAN -->
-            <div class="search-area">
-                <input
-                    type="text"
-                    id="inputCari"
-                    placeholder="Cari wilayah, BSU, BSI, atau angka..."
-                >
-
-                <select id="filterWilayah">
-                    <option value="">Semua Wilayah</option>
-                    <option>Jakarta Timur</option>
-                    <option>Jakarta Selatan</option>
-                    <option>Jakarta Barat</option>
-                    <option>Jakarta Utara</option>
-                    <option>Jakarta Pusat</option>
-                    <option>Kepulauan Seribu</option>
-                </select>
-
-                <button onclick="cariData()">🔍 CARI</button>
-            </div>
-
-            <!-- TABEL -->
-            <div class="table-wrap">
-                <table id="tabelSampah">
-
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Wilayah</th>
-                            <th>Jenis TPA</th>
-                            <th>BSU Aktif</th>
-                            <th>BSU Tidak Aktif</th>
-                            <th>Terkelola BSU</th>
-                            <th>BSI Aktif</th>
-                            <th>Terkelola BSI</th>
-                            <th>Status RIPS</th>
-                            <th>Timbulan (Ton/Hari)</th>
-                            <th>% Terkelola</th>
-                            <th>% Belum Terkelola</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="isiTabel">
-
-                        <tr>
-                            <td>1</td>
-                            <td>Jakarta Timur</td>
-                            <td>Open Dumping</td>
-                            <td>333</td>
-                            <td>0</td>
-                            <td>5,55</td>
-                            <td>1</td>
-                            <td>0,08</td>
-                            <td>Ada dan Sudah Disahkan</td>
-                            <td>2.455</td>
-                            <td>16,28%</td>
-                            <td>83,72%</td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>Jakarta Selatan</td>
-                            <td>Open Dumping</td>
-                            <td>495</td>
-                            <td>0</td>
-                            <td>10,57</td>
-                            <td>1</td>
-                            <td>0,62</td>
-                            <td>Ada dan Sudah Disahkan</td>
-                            <td>2.005</td>
-                            <td>19,97%</td>
-                            <td>80,03%</td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>Jakarta Barat</td>
-                            <td>Open Dumping</td>
-                            <td>415</td>
-                            <td>177</td>
-                            <td>9,00</td>
-                            <td>1</td>
-                            <td>0,46</td>
-                            <td>Ada dan Sudah Disahkan</td>
-                            <td>1.943</td>
-                            <td>25,94%</td>
-                            <td>74,06%</td>
-                        </tr>
-
-                        <tr>
-                            <td>4</td>
-                            <td>Jakarta Utara</td>
-                            <td>Open Dumping</td>
-                            <td>517</td>
-                            <td>272</td>
-                            <td>12,41</td>
-                            <td>1</td>
-                            <td>0,24</td>
-                            <td>Ada dan Sudah Disahkan</td>
-                            <td>1.411</td>
-                            <td>21,49%</td>
-                            <td>78,51%</td>
-                        </tr>
-
-                        <tr>
-                            <td>5</td>
-                            <td>Jakarta Pusat</td>
-                            <td>Open Dumping</td>
-                            <td>619</td>
-                            <td>214</td>
-                            <td>6,10</td>
-                            <td>1</td>
-                            <td>0,36</td>
-                            <td>Ada dan Sudah Disahkan</td>
-                            <td>858</td>
-                            <td>17,68%</td>
-                            <td>82,32%</td>
-                        </tr>
-
-                        <tr>
-                            <td>6</td>
-                            <td>Kepulauan Seribu</td>
-                            <td>Open Dumping</td>
-                            <td>23</td>
-                            <td>0</td>
-                            <td>0,28</td>
-                            <td>1</td>
-                            <td>0,02</td>
-                            <td>Ada dan Sudah Disahkan</td>
-                            <td>30</td>
-                            <td>32,73%</td>
-                            <td>67,27%</td>
-                        </tr>
-
-                    </tbody>
-
-                    <tfoot>
-                        <tr>
-                            <td>-</td>
-                            <td><b>TOTAL DKI JAKARTA</b></td>
-                            <td>Di Luar 343 TPA</td>
-                            <td>2.402</td>
-                            <td>663</td>
-                            <td>43,91</td>
-                            <td>6</td>
-                            <td>1,78</td>
-                            <td>-</td>
-                            <td>8.702</td>
-                            <td>21,15%</td>
-                            <td>78,85%</td>
-                        </tr>
-                    </tfoot>
-
-                </table>
-            </div>
-
-            <p id="tidakDitemukan" class="empty-state" hidden>
-                Data tidak ditemukan! Coba kata kunci lain.
-            </p>
-
-            <p class="catatan">
-                Label kelompok di luar 343 TPA bukan berarti terdapat
-                343 TPA milik DKI Jakarta.
-            </p>
-
-        </section>
-
         <section id="aduKota" class="section white-box">
-            <div class="container">
+            <div class="container-lokal">
                 <div class="kolom">
                     <div id="adu">
                         <select id="aduA"></select>
@@ -526,6 +360,7 @@
         © 2026 SATU DATA - Pengelolaan Sampah DKI Jakarta
         | Menuju Indonesia Asri 🌿
     </footer>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
     <script src="data.js"></script>
     <script src="adukota.js"></script>
     <script src="peringkat.js"></script>
