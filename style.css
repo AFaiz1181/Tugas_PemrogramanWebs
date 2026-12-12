@@ -65,7 +65,7 @@ body {
             rgba(243, 247, 245, 0.45),
             rgba(243, 247, 245, 0.45)
         ),
-        url("ininih.jpeg");
+        url("aset/ininih.jpeg");
 
     background-size: cover;
     background-position: center;
@@ -1453,6 +1453,30 @@ select:focus-visible {
         font-size: 10px;
     }
 }
+
+/* bb06 */
+.container-lokal{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 5px;
+    padding: 10px;
+}
+
+.container-lokal div {
+    background-color: #f1f1f1;
+    /* border: 1px solid black; */
+    padding: 10px;
+    /* font-size: 30px; */
+    text-align: center;
+}
+
+.kolom-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+.kolom-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+/* bb06 */
 
 @media (max-width: 420px) {
 

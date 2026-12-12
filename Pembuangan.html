@@ -6,8 +6,7 @@
     <meta name="description" content="Dashboard Pengelolaan Sampah DKI Jakarta">
     <title>SATU DATA - Pengelolaan Sampah DKI Jakarta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
-    <link rel="stylesheet" href="edit.css">
-    <script src="AI.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -25,7 +24,7 @@
 
             <!-- Logo -->
             <a class="navbar-brand d-flex align-items-center gap-2" href="#beranda">
-            <span class="fs-2"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" class="bi bi-recycle" viewBox="0 0 16 16">
+            <span class="fs-2"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-recycle" viewBox="0 0 16 16">
 <path d="M9.302 1.256a1.5 1.5 0 0 0-2.604 0l-1.704 2.98a.5.5 0 0 0 .869.497l1.703-2.981a.5.5 0 0 1 .868 0l2.54 4.444-1.256-.337a.5.5 0 1 0-.26.966l2.415.647a.5.5 0 0 0 .613-.353l.647-2.415a.5.5 0 1 0-.966-.259l-.333 1.242zM2.973 7.773l-1.255.337a.5.5 0 1 1-.26-.966l2.416-.647a.5.5 0 0 1 .612.353l.647 2.415a.5.5 0 0 1-.966.259l-.333-1.242-2.545 4.454a.5.5 0 0 0 .434.748H5a.5.5 0 0 1 0 1H1.723A1.5 1.5 0 0 1 .421 12.24zm10.89 1.463a.5.5 0 1 0-.868.496l1.716 3.004a.5.5 0 0 1-.434.748h-5.57l.647-.646a.5.5 0 1 0-.708-.707l-1.5 1.5a.5.5 0 0 0 0 .707l1.5 1.5a.5.5 0 1 0 .708-.707l-.647-.647h5.57a1.5 1.5 0 0 0 1.302-2.244z"/>
 </svg></span>
             <span class="lh-sm">
@@ -49,7 +48,7 @@
                 <li class="nav-item"><a class="nav-link" href="#data">Detil Informasi</a></li>
                 <li class="nav-item"><a class="nav-link" href="#rekap">Rekapitulasi</a></li>
             </ul>
-            <a href="#data" class="btn btn-success rounded-pill px-4">Lihat Data</a>
+            <a href="#proses" class="btn btn-success rounded-pill px-4">Lihat Data</a>
             </div>
 
         </div>
@@ -110,13 +109,9 @@
                     <h2>Statistik Pengelolaan Sampah</h2>
                     <p>DKI Jakarta - 6 Kota / Kabupaten</p>
                 </div>
-                
-                <button class="btn-export" onclick="exportExcel()">
-                    ▣ Export Excel
-                </button>
             </div>
             
-            <div class="container-lokal">
+            <div class="container-lokal kolom-4">
                 <div class="stat-card">
                         <small>Lokasi Pemrosesan Akhir Utama</small>
                         <h3>1 <span>TPST</span></h3>
@@ -147,7 +142,7 @@
                     </div>
             </div>
             <!-- PROGRES PENGELOLAAN -->
-            <div class="grid-2">
+            <div class="grid-2" id="proses">
 
                 <div class="box">
                     <h3>Progres Pengelolaan Sampah</h3>
@@ -225,33 +220,33 @@
 
             <!-- KARTU INFORMASI TAMBAHAN -->
             <!-- <div class="grid-4"> -->
-                <div class="container-lokal">
+            <div class="container-lokal kolom-3">
 
-                
-                <div class="card-hijau">
+                <div class="card-hijau stat-wide">
                     <h4>Sampah Terkelola BSU</h4>
                     <b>43,91 Ton</b>
                     <span>Rekap enam wilayah</span>
                 </div>
 
-                <div class="card-oranye">
+                <div class="stat-card card-oranye">
                     <h4>Sampah Terkelola BSI</h4>
                     <b>1,78 Ton</b>
                     <span>Rekap enam wilayah</span>
                 </div>
 
-                <div class="card-hijau">
+                <div class="stat-card card-hijau">
                     <h4>BSU Aktif</h4>
                     <b>2.402 Unit</b>
                     <span>BSU Tidak Aktif: 663 Unit</span>
                 </div>
 
-                <div class="card-oranye">
+                <div class="stat-card card-oranye">
                     <h4>BSI Aktif</h4>
                     <b>6 Unit</b>
                     <span>Rekap enam wilayah</span>
                 </div>
-                </div>
+
+            </div>
             <!-- </div> -->
 
             <p class="catatan">
