@@ -1,14 +1,26 @@
-const bar = document.getElementById("peringkat")
+/** Menampilkan peringkat wilayah berdasarkan persentase sampah terkelola. */
+const urut = [...SAMPAH_DATA].sort((a, b) => b.terkelola - a.terkelola);
+const rankingContainer = document.getElementById("peringkat");
 
-const urut = SAMPAH_DATA.slice().sort(function(a,b){
-    return b.terkelola - a.terkelola;
+urut.forEach((kota, index) => {
+    const item = document.createElement("div");
+    item.className = "ranking-item";
+
+    const heading = document.createElement("div");
+    heading.className = "d-flex justify-content-between gap-2";
+
+    const name = document.createElement("span");
+    name.textContent = `${index + 1}. ${kota.short}`;
+
+    const value = document.createElement("strong");
+    value.textContent = `${kota.terkelola.toLocaleString("id-ID")} %`;
+
+    const progress = document.createElement("progress");
+    progress.max = 100;
+    progress.value = kota.terkelola;
+    progress.setAttribute("aria-label", `Persentase sampah terkelola ${kota.short}`);
+
+    heading.append(name, value);
+    item.append(heading, progress);
+    rankingContainer.append(item);
 });
-
-let html = "";
-
-urut.forEach(function(kota,i){
-    html += "<p>" + (i+1) + ". " + kota.short+" : " + kota.terkelola + "%</p>"
-    html += '<progress value="' + kota.terkelola + '" max="100"></progress>';
-});
-
-bar.innerHTML = html;

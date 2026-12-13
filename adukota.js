@@ -1,96 +1,55 @@
-const terkelola = {};
-SAMPAH_DATA.forEach(item=>{
-    terkelola[item.short]=item.terkelola;
-});
-const timbulan = {};
-SAMPAH_DATA.forEach(item=>{
-    timbulan[item.short]=item.timbulan;
-});
-const bsuAktif = {};
-SAMPAH_DATA.forEach(item=>{
-    bsuAktif[item.short]=item.bsuAktif;
-});
+/** Membandingkan indikator sampah dari dua wilayah yang dipilih. */
+(() => {
+    const data = SAMPAH_DATA;
+    const selectA = document.getElementById("aduA");
+    const selectB = document.getElementById("aduB");
 
-// option kota mau di adu
-const aduA = document.getElementById("aduA");
-const aduB = document.getElementById("aduB");
+    const indicators = [
+        { key: "terkelola", label: "Sampah yang dikelola", unit: "%", format: value => `${value}%` },
+        { key: "timbulan", label: "Timbulan sampah per hari", unit: "ton", format: value => `${value.toLocaleString("id-ID")} ton` },
+        { key: "bsuAktif", label: "BSU aktif", unit: "unit", format: value => `${value.toLocaleString("id-ID")} unit` }
+    ];
 
-// bar sampah terkelola
-const labelTerkelolaA = document.getElementById("labelTerkelolaA");
-const labelTerkelolaB = document.getElementById("labelTerkelolaB");
-const barTerkelolaA = document.getElementById("barTerkelolaA");
-const barTerkelolaB = document.getElementById("barTerkelolaB");
-const spanTerkelolaA = document.getElementById("spanTerkelolaA");
-const spanTerkelolaB = document.getElementById("spanTerkelolaB");
-
-// bar timbulan
-const labelTimbulanA = document.getElementById("labelTimbulanA");
-const labelTimbulanB = document.getElementById("labelTimbulanB");
-const barTimbulanA = document.getElementById("barTimbulanA");
-const barTimbulanB = document.getElementById("barTimbulanB");
-const spanTimbulanA = document.getElementById("spanTimbulanA");
-const spanTimbulanB = document.getElementById("spanTimbulanB");
-
-// bar bsu aktif
-const labelBsuA = document.getElementById("labelBsuA");
-const labelBsuB = document.getElementById("labelBsuB");
-const barBsuA = document.getElementById("barBsuA");
-const barBsuB = document.getElementById("barBsuB");
-const spanBsuA = document.getElementById("spanBsuA");
-const spanBsuB = document.getElementById("spanBsuB");
-
-function tampilkan(){
-    const kotaA = aduA.value;
-    const kotaB = aduB.value;
-
-    // print bar terkelola
-    labelTerkelolaA.textContent = kotaA; 
-    barTerkelolaA.value = terkelola[kotaA];
-    spanTerkelolaA.textContent = terkelola[kotaA]+"%";
-    labelTerkelolaB.textContent = kotaB;
-    barTerkelolaB.value = terkelola[kotaB];
-    spanTerkelolaB.textContent = terkelola[kotaB]+"%";
-    
-    // print bar timbulan
-    if (timbulan[kotaA] > timbulan[kotaB]){
-        barTimbulanA.max = timbulan[kotaA];
-        barTimbulanB.max = timbulan[kotaA];
-    }else{
-        barTimbulanA.max = timbulan[kotaB];
-        barTimbulanB.max = timbulan[kotaB];
+    function addOptions(select) {
+        data.forEach(({ short }) => {
+            const option = document.createElement("option");
+            option.value = short;
+            option.textContent = short;
+            select.append(option);
+        });
     }
-    labelTimbulanA.textContent = kotaA; 
-    barTimbulanA.value = timbulan[kotaA];
-    spanTimbulanA.textContent = timbulan[kotaA]+" ton";
-    labelTimbulanB.textContent = kotaB;
-    barTimbulanB.value = timbulan[kotaB];
-    spanTimbulanB.textContent = timbulan[kotaB]+" ton";
-    
-    // print bar bsu aktif
-    if (bsuAktif[kotaA] > bsuAktif[kotaB]){
-        barBsuA.max = bsuAktif[kotaA];
-        barBsuB.max = bsuAktif[kotaA];
-    }else{
-        barBsuA.max = bsuAktif[kotaB];
-        barBsuB.max = bsuAktif[kotaB];
+
+    function updateIndicator(key, suffix, city, maxValue) {
+        const idPart = key === "terkelola" ? "Terkelola" : key === "timbulan" ? "Timbulan" : "Bsu";
+        const label = document.getElementById(`label${idPart}${suffix}`);
+        const progress = document.getElementById(`bar${idPart}${suffix}`);
+        const output = document.getElementById(`span${idPart}${suffix}`);
+        const indicator = indicators.find(item => item.key === key);
+        if (!label || !progress || !output || !indicator) return;
+
+        label.textContent = city.short;
+        progress.max = maxValue || 1;
+        progress.value = city[key];
+        output.textContent = indicator.format(city[key]);
     }
-    labelBsuA.textContent = kotaA; 
-    barBsuA.value = bsuAktif[kotaA];
-    spanBsuA.textContent = bsuAktif[kotaA];
-    labelBsuB.textContent = kotaB;
-    barBsuB.value = bsuAktif[kotaB];
-    spanBsuB.textContent = bsuAktif[kotaB];
-};
-aduA.addEventListener("change",tampilkan);
-aduB.addEventListener("change",tampilkan);
 
-let pilihan ="";
-for (const kota in terkelola){
-    pilihan+='<option value="'+kota+'">'+kota+"</option>";
-}
-aduA.innerHTML=pilihan;
-aduB.innerHTML=pilihan;
+    function render() {
+        const cityA = data.find(city => city.short === selectA.value);
+        const cityB = data.find(city => city.short === selectB.value);
+        if (!cityA || !cityB) return;
 
-aduA.value = "Pulau Seribu";
-aduB.value = "Jakarta Timur";
-tampilkan();
+        indicators.forEach(({ key }) => {
+            const maxValue = key === "terkelola" ? 100 : Math.max(cityA[key], cityB[key], 1);
+            updateIndicator(key, "A", cityA, maxValue);
+            updateIndicator(key, "B", cityB, maxValue);
+        });
+    }
+
+    addOptions(selectA);
+    addOptions(selectB);
+    selectA.value = "Pulau Seribu";
+    selectB.value = "Jakarta Timur";
+    selectA.addEventListener("change", render);
+    selectB.addEventListener("change", render);
+    render();
+})();

@@ -1,12 +1,12 @@
 /*
- * Data pengelolaan sampah 14 kota/kabupaten (Jabodetabek)
+ * Data pengelolaan sampah enam wilayah DKI Jakarta
  * Sumber: berkas data_sampah.xlsx dari pengguna.
  *
  * Yang dirapikan dari berkas asli:
  *  - Ejaan: "kab.bogir" -> Kabupaten Bogor, "open duming" -> open dumping, "tbd" -> tpd
  *  - Angka "2,404 tpd" diubah menjadi angka 2404 (ton per hari)
- *  - Pulau Seribu: terkelola 30,73% + belum terkelola 67,27% = 98%.
- *    Di sini "belum terkelola" dihitung ulang sebagai 100 - terkelola (catatan: true).
+ *  - Data Pulau Seribu memiliki catatan persentase yang perlu diverifikasi terhadap
+ *    sumber asli sebelum dipakai untuk analisis resmi.
  *
  * Kolom yang tidak dipakai di situs karena satuannya tidak jelas:
  *  sampah terkelola BSU / BSI, progres SA, verifikasi lapangan.
