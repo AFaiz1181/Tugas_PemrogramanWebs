@@ -185,7 +185,7 @@ img {
 .hero-left p {
     max-width: 540px;
 
-    color: var(--abu);
+    color: var(--abu-gelap);
     font-size: 14px;
     line-height: 1.9;
 }
@@ -311,7 +311,7 @@ img {
 }
 
 .hero-card-mini span {
-    color: var(--abu);
+    color: var(--abu-gelap);
     font-size: 10px;
 }
 
@@ -350,7 +350,7 @@ img {
 }
 
 .section-head p {
-    color: var(--abu);
+    color: var(--abu-gelap);
     font-size: 12px;
 }
 
@@ -566,7 +566,7 @@ img {
 }
 
 .donut-box > span {
-    color: var(--abu);
+    color: var(--abu-gelap);
     font-size: 11px;
     font-weight: 700;
 }
